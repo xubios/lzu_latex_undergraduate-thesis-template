@@ -1,12 +1,12 @@
 # 兰州大学本科毕业论文（设计）LaTeX 模板
 
-这是一个面向兰州大学本科毕业论文（设计）的 XeLaTeX 模板，xb 学长倾情奉献。当前主类文件为 `LZUThesis_xb.cls`，示例入口为 `template.tex`。
+这是一个面向兰州大学本科毕业论文（设计）的 LuaLaTeX 模板，由 [xb 的兰州大学本科论文模板](https://github.com/xubios/lzu_latex_undergraduate-thesis-template) 改写，使用 LuaCJK 排中文。当前主类文件为 `LZUThesis_xb.cls`，示例入口为 `template.tex`。[示例 PDF](template.pdf) 使用免上传字体模式生成。
 
 关键词：兰州大学毕业论文、兰州大学本科毕业论文、兰大毕业论文模板、兰州大学论文 LaTeX 模板、LZU thesis template、Lanzhou University undergraduate thesis template。
 
 > 说明：本模板不是兰州大学官方发布模板。提交前请以学院和教务处当年最终通知为准。
 >
-> 重要：正式入口 `template.tex` 因字体版权原因不包含宋体、黑体、仿宋和 Arial Bold 字体文件，首次正式使用前请先按 [字体说明](#字体说明) 或 [fonts/README.md](fonts/README.md) 准备合法获得的字体文件，并放入 `fonts/` 目录。若只是想在 Overleaf 上先跑通模板，可直接使用免上传字体入口 `template-overleaf.tex`。
+> 重要：正式入口 `template.tex` 因字体版权原因不包含宋体、黑体、仿宋和 Arial Bold 字体文件，首次正式使用前请先按 [字体说明](#字体说明) 或 [fonts/README.md](fonts/README.md) 准备合法获得的字体文件，并放入 `fonts/` 目录。在含 LuaCJK 及霞鹜字体的 Overleaf 环境中，可使用免上传字体入口 `template-overleaf.tex`。
 
 > 写作提醒：如果在 Overleaf 上使用，请在 `template.tex` 中编辑论文内容，然后回到 `template-overleaf.tex` 编译。`template-overleaf.tex` 只是 Overleaf 免上传字体入口，用来调用 `template.tex` 并启用 `overleaf` 字体模式；不要把正文直接写在 `template-overleaf.tex` 里。如果使用本地环境，请按教程配置好字体与编译环境后直接编译 `template.tex`。
 
@@ -37,7 +37,7 @@
 .
 ├── LZUThesis_xb.cls
 ├── template.tex           # 正式入口，默认使用 fonts/ 中的规范字体文件
-├── template-overleaf.tex  # Overleaf 免上传字体体验入口，使用 Fandol 近似字体
+├── template-overleaf.tex  # Overleaf 免上传字体体验入口，使用霞鹜近似字体
 ├── CONFIG.md           # LaTeX 环境配置教程
 ├── bib/
 │   ├── lzubib.bst
@@ -64,28 +64,34 @@
 
 ## 编译环境
 
-推荐使用 TeX Live 2024 或更新版本，并使用 XeLaTeX 编译。
+使用包含 LuaCJK 0.1.1 或更新版本的 TeX Live 2026。安装 [texlive-pkgassist](https://github.com/LUX-ETVERITAS/texlive-pkgassist) 并将 `tlpa` 加入 PATH 后，在模板目录运行以下命令，可自动补齐预览所需的宏包和字体，并调用 BibTeX 更新参考文献。
+
+```sh
+tlpa --engine lualatex --preflight --latexmk --font texgyretermes-regular=tex-gyre --font texgyretermes-math=tex-gyre-math --font LXGWNeoZhiSong=lxgw-fonts template-overleaf.tex
+```
+
+准备好正式字体后，把命令末尾的文件名改为 `template.tex`。在 Overleaf 上选择包含 `LuaCJK.sty` 和 `lxgw-fonts` 的 TeX Live 环境及 LuaLaTeX 编译器；旧镜像可在本地用上述命令编译。
 
 如果第一次配置 LaTeX 环境，建议先阅读 [CONFIG.md](CONFIG.md)，其中包含 Overleaf、Windows、VS Code、命令行编译和常见报错说明。
 
 两个入口的具体区别：
 
 - `template.tex`：正式入口。默认从 `fonts/` 目录加载宋体、黑体、仿宋和 Arial Bold，更接近学校写作规范，正式提交前推荐使用。
-- `template-overleaf.tex`：Overleaf 免上传字体体验入口。使用 TeX Live/Overleaf 通常自带的 Fandol 字体近似替代，可以不上传字体先编译跑通，但字形与宋体、黑体、仿宋不完全一致。
+- `template-overleaf.tex`：Overleaf 免上传字体体验入口。使用 TeX Live 的霞鹜字体近似替代，可以不上传字体先编译跑通，但字形与宋体、黑体、仿宋不完全一致。
 
 如果正文中使用 BibTeX 参考文献，推荐编译顺序：
 
 ```bash
-xelatex template.tex
+lualatex template.tex
 bibtex template
-xelatex template.tex
-xelatex template.tex
+lualatex template.tex
+lualatex template.tex
 ```
 
 也可以使用 `latexmk`：
 
 ```bash
-latexmk -xelatex template.tex
+latexmk -lualatex template.tex
 ```
 
 ## 字体说明
@@ -112,7 +118,7 @@ macOS 和 Linux 用户通常不会自带 `SimSun.ttc`、`SimHei.ttf`、`SimFang.
 
 为什么有些 Overleaf 模板不上传字体也能编译？
 
-部分模板使用 CTeX/Overleaf 默认字体，例如 Fandol 字体，因此可以直接编译。本模板正式入口为了更接近兰州大学写作规范中的宋体、黑体、仿宋效果，默认从 `fonts/` 目录加载指定字体文件。由于字体版权原因，仓库不提供字体文件或下载链接；正式提交前，使用者需要自行准备合法获得的字体。
+部分模板使用 TeX Live 提供的开源字体，因此可以直接编译。本模板正式入口为了更接近兰州大学写作规范中的宋体、黑体、仿宋效果，默认从 `fonts/` 目录加载指定字体文件。由于字体版权原因，仓库不提供字体文件或下载链接；正式提交前，使用者需要自行准备合法获得的字体。
 
 如果只是想在 Overleaf 上先跑通模板，可以把 Main document 设置为 `template-overleaf.tex`。该入口不需要上传字体文件，但属于“体验/预览模式”；正式提交前，仍建议改回 `template.tex` 并准备规范字体。
 
@@ -120,7 +126,7 @@ macOS 和 Linux 用户通常不会自带 `SimSun.ttc`、`SimHei.ttf`、`SimFang.
 
 - Overleaf、Windows、VS Code、命令行编译和常见报错请见 [CONFIG.md](CONFIG.md)。
 - 字体文件准备和授权说明请见 [fonts/README.md](fonts/README.md)。
-- 本仓库已提供 `.vscode/settings.json` 和 `.vscode/extensions.json`，VS Code 用户打开整个项目文件夹后可按提示安装 LaTeX Workshop，并使用内置的 XeLaTeX 编译配方。
+- 本仓库已提供 `.vscode/settings.json` 和 `.vscode/extensions.json`，VS Code 用户打开整个项目文件夹后可按提示安装 LaTeX Workshop，并使用内置的 LuaLaTeX 编译配方。
 
 ## LaTeX 写作速查
 
@@ -174,7 +180,7 @@ Overleaf 新手可以先使用 `template-overleaf.tex` 作为 Main document，�
 - 中英文摘要、关键词、正文、参考文献和致谢中的示例文字已经替换。
 - 图片均放在 `figures/` 目录，并使用相对路径引用。
 - 参考文献写入 `bib/template.bib`，且 `\bibdatabase{bib/template}` 不带 `.bib` 后缀。
-- 按 `XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX` 完整编译，最终日志中不再有未定义引用或未定义文献。
+- 按 `LuaLaTeX -> BibTeX -> LuaLaTeX -> LuaLaTeX` 完整编译，最终日志中不再有未定义引用或未定义文献。
 - 公开发布前检查 `.gitignore` 是否已经排除字体、签名图片、个人论文草稿和 TeX 中间文件。
 
 ## `template.tex` 逐段说明

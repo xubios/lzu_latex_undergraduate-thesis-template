@@ -1,4 +1,4 @@
-% !TEX TS-program = xelatex
+% !TEX TS-program = lualatex
 % !TEX encoding = UTF-8 Unicode
 
 \documentclass[AutoFakeBold]{LZUThesis_xb}
@@ -78,7 +78,7 @@
 \EnAbstract{
 This is a sample English abstract. It should briefly describe the research objective, methods, results, and conclusions. The English abstract should be consistent with the Chinese abstract.
 }{
-Lanzhou University; Undergraduate Thesis; \LaTeX Template
+Lanzhou University; Undergraduate Thesis; \LaTeX{} Template
 }
 
 % 生成目录、图目录和表目录。
@@ -112,10 +112,10 @@ Lanzhou University; Undergraduate Thesis; \LaTeX Template
 含参考文献时，推荐使用如下顺序编译：
 
 \begin{center}
-XeLaTeX $\rightarrow$ BibTeX $\rightarrow$ XeLaTeX $\rightarrow$ XeLaTeX
+LuaLaTeX $\rightarrow$ BibTeX $\rightarrow$ LuaLaTeX $\rightarrow$ LuaLaTeX
 \end{center}
 
-若修改了目录、图表标题或交叉引用，也建议连续运行两次 XeLaTeX，以便页码和编号更新完整。
+若修改了目录、图表标题或交叉引用，也建议连续运行两次 LuaLaTeX，以便页码和编号更新完整。
 
 \section{字体与图片}
 
@@ -257,7 +257,8 @@ XeLaTeX $\rightarrow$ BibTeX $\rightarrow$ XeLaTeX $\rightarrow$ XeLaTeX
     \begin{algorithmic}[1]
         \State 输入训练数据集 $\mathcal{D}$ 和最大迭代次数 $K$
         \State 初始化模型参数 $\theta$
-        \For{$k = 1,2,\ldots,K$}
+        % 公式中的省略号使用数学字体。
+        \For{{\LuaCJKsetup{LatinPunct=true}$k = 1,2,\ldots,K$}}
             \State 根据当前参数计算损失函数 $\mathcal{L}(\theta)$
             \State 更新参数 $\theta$
         \EndFor

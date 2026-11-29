@@ -1,4 +1,5 @@
 # TeX build artifacts
+/template-overleaf.pdf
 *.aux
 *.bbl
 *.blg

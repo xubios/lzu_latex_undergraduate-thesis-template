@@ -1,38 +1,41 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{LZUThesis_xb}[2025/06/09 Lanzhou University undergraduate thesis template]
+\ProvidesClass{LZUThesis_xb}[2026/11/29 Lanzhou University undergraduate thesis template (LuaLaTeX)]
 \newif\ifLZU@overleaffonts
 \DeclareOption{overleaf}{\LZU@overleaffontstrue}
 \DeclareOption{doublelines}{\def\LZU@doublelines {}}
-\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexbook}}
+\DeclareOption{AutoFakeBold}{\PassOptionsToPackage{AutoFakeBold}{LuaCJK}}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{book}}
 \ProcessOptions\relax
-\LoadClass[12pt, a4paper, UTF8, openany, oneside, fontset=none]{ctexbook}
+\RequirePackage{iftex}
+\RequireLuaTeX
+\LoadClass[12pt,a4paper,openany,oneside]{book}
+\RequirePackage{LuaCJK}
+\RequirePackage{ctexsize}
+\RequirePackage{zhnumber}
 
-% 默认使用 fonts/ 中的宋体、黑体、仿宋和 Arial Bold，正式提交时排版更接近学校规范。
-% overleaf 选项改用 TeX Live/Overleaf 通常自带的 Fandol 字体，便于无字体文件时先编译通过。
+% 体验模式使用 LuaCJK 的默认霞鹜字族。正式模式从项目目录读取指定字体。
 \ifLZU@overleaffonts
-    \setCJKmainfont{FandolSong-Regular.otf}[BoldFont = FandolSong-Bold.otf]
-    \setCJKsansfont{FandolHei-Regular.otf}
-    \setCJKmonofont{FandolFang-Regular.otf}
-    \setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[BoldFont = FandolSong-Bold.otf]
-    \setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}
-    \setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}
-    \newcommand{\LZUSongFont}{\CJKfamily{zhsong}}
-    \newcommand{\LZUFangFont}{\CJKfamily{zhfs}}
     \newcommand{\LZUArialBoldFont}{\sffamily\bfseries}
 \else
-    \setCJKmainfont[Path = ./fonts/, Extension = .ttc]{SimSun}
-    \setCJKsansfont[Path = ./fonts/, Extension = .ttf]{SimHei}
-    \setCJKmonofont[Path = ./fonts/, Extension = .ttc]{SimSun}
-    \setCJKfamilyfont{zhsong}[Path = ./fonts/, Extension = .ttc]{SimSun}
-    \setCJKfamilyfont{zhhei}[Path = ./fonts/, Extension = .ttf]{SimHei}
-    \setCJKfamilyfont{zhfs}[Path = ./fonts/, Extension = .ttf]{SimFang}
-    \newcommand{\LZUSongFont}{\CJKfamily{zhsong}}
-    \newcommand{\LZUFangFont}{\CJKfamily{zhfs}}
-    \newcommand{\LZUArialBoldFont}{\fontspec[Path = ./fonts/, Extension = .ttf]{Arialbd}}
+    \setCJKmainfont[Path=fonts/]{SimSun.ttc}
+    \setCJKsansfont[Path=fonts/]{SimHei.ttf}
+    \setCJKmonofont[Path=fonts/]{SimSun.ttc}
+    \setCJKfamilyfont{zhsong}[Path=fonts/]{SimSun.ttc}
+    \setCJKfamilyfont{zhhei}[Path=fonts/]{SimHei.ttf}
+    \setCJKfamilyfont{zhfs}[Path=fonts/]{SimFang.ttf}
+    \newfontfamily\LZUArialBoldFont[Path=fonts/]{Arialbd.ttf}
 \fi
-\providecommand{\songti}{\CJKfamily{zhsong}}
-\providecommand{\heiti}{\CJKfamily{zhhei}}
-\providecommand{\fangsong}{\CJKfamily{zhfs}}
+\let\LZUSongFont\songti
+\let\LZUFangFont\fangsong
+\setmainfont{texgyretermes-regular.otf}[
+    NFSSFamily=qtm,
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[
+    BoldFont=texgyreheros-bold.otf,
+    ItalicFont=texgyreheros-italic.otf,
+    BoldItalicFont=texgyreheros-bolditalic.otf]
 
 % 关键设置：重定义中文强调字体为宋体
 \let\oldemph\emph
@@ -55,46 +58,30 @@
 % 正文另起一行。正文：宋体，小四（英文用Times New Roman字体，12磅），两端对齐，段落首行左缩进2个汉字符，行间距为固定值20磅，段前段后0磅。
 %
 \setcounter{secnumdepth}{3}    % 控制编号深度
-\def\CTEX@chapter@nameformat{\bfseries\heiti\zihao{3}}
-\def\CTEX@chapter@titleformat{\bfseries\heiti\zihao{3}}
-\def\CTEX@chapter@beforeskip{0pt}
-\def\CTEX@chapter@afterskip{18pt}
-%
-%%
-%% the section title format
-%% 二级标题黑体，四号，顶左，单倍行距，段前24磅，段后6磅
-\def\CTEX@section@format{\mdseries\heiti\zihao{4}}
-\def\CTEX@section@numberformat{\heiti\zihao{4}}
-\def\CTEX@section@beforeskip{24pt}
-\def\CTEX@section@afterskip{6pt}
-%%
-%% the subsection title format
-%% 三级标题黑体，小四号，首行缩进2个汉字符，单倍行距，段前12磅，段后6磅。
-\def\CTEX@subsection@format{\mdseries\heiti\zihao{-4}}
-\def\CTEX@subsection@numberformat{\heiti\zihao{-4}}
-\def\CTEX@subsection@indent{2\ccwd}
-\def\CTEX@subsection@beforeskip{12pt}
-\def\CTEX@subsection@afterskip{6pt}
-%%
-%% the subsubsection title format
-%%
-\def\CTEX@subsubsection@format{\songti\zihao{-4}}
-\def\CTEX@subsubsection@indent{2\ccwd}
-\def\CTEX@subsubsection@beforeskip{0ex}
-\def\CTEX@subsubsection@afterskip{0ex}
+\RequirePackage{titlesec}
+\RequirePackage{xstring}
+\newcommand*{\LZU@chapterlabel}[1]{%
+    \IfInteger{#1}{第\zhnumber{#1}章}{\appendixname~#1}}
+\titleformat{\chapter}[block]{\centering\bfseries\heiti\zihao{3}}
+    {\LZU@chapterlabel{\thechapter}}{1em}{}
+\titleformat{\section}{\mdseries\heiti\zihao{4}}{\thesection}{1em}{}
+\titleformat{\subsection}{\mdseries\heiti\zihao{-4}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\songti\zihao{-4}}{\thesubsubsection}{1em}{}
+\titlespacing{\chapter}{0pt}{0pt}{18pt}
+\titlespacing{\section}{0pt}{24pt}{6pt}
+\titlespacing{\subsection}{2em}{12pt}{6pt}
+\titlespacing{\subsubsection}{2em}{0pt}{0pt}
 \renewcommand{\thesubsubsection}{\arabic{subsubsection}.}
+\setlength{\parindent}{2em}
+\linespread{1.3}
 
-
-\@ifclasslater{ctexbook}{2011/03/13}
-{%
-    \ctexset{
-        % chapter/fixskip = true,
-        contentsname={目\quad 录}
-    }
-}
-{%
-    \def\CTEX@contentsname{目\quad 录}
-}%
+\renewcommand{\contentsname}{目\quad 录}
+\renewcommand{\listfigurename}{图\quad 目\quad 录}
+\renewcommand{\listtablename}{表\quad 目\quad 录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\bibname}{参考文献}
+\renewcommand{\appendixname}{附录}
 
 \RequirePackage{textcomp}
 \RequirePackage{gensymb}
@@ -103,8 +90,8 @@
 
 % 目录设置，图片
 
-\RequirePackage{subfig}
-\RequirePackage[titles,subfigure]{tocloft}
+\RequirePackage{subcaption}
+\RequirePackage[titles]{tocloft}
 
 
 %============================ 常用辅助命令 =========%
@@ -170,7 +157,7 @@
     alsolanguage=XML,
     alsolanguage=c++,
     alsolanguage=matlab,
-    basicstyle=\fontfamily{ptm}\selectfont\songti\scriptsize,
+    basicstyle=\rmfamily\songti\scriptsize,
     upquote=true,       % 修正引号显示
     tabsize=4,          % 设置缩进为4个空格
     xleftmargin=2em,    % 左边距对齐行号
@@ -187,25 +174,16 @@
 % 字体宏包
 %=======package
 \RequirePackage{amsmath}
-% \RequirePackage{amsfonts}
-% \RequirePackage{amssymb}
-\RequirePackage{mathrsfs}
 \RequirePackage{amssymb}
+\RequirePackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
 \RequirePackage{graphicx}
 \graphicspath{{figures/}{figure/}{pictures/}
         {picture/}{pic/}{pics/}{image/}{images/}}
 \RequirePackage[svgnames]{xcolor}
 
 
-% 英文字体（含正文和公式）
-\RequirePackage{mathptmx}
-\RequirePackage{newtxtext}
-% \RequirePackage{newtxmath}
-
-\RequirePackage{fontspec} %用电脑上自带的字体
-
 \RequirePackage{float}%控制图片位置 参数H
-\RequirePackage[T1]{fontenc}
 
 \RequirePackage{booktabs}
 \RequirePackage{harpoon}
@@ -250,10 +228,6 @@
         \tableofcontents
         \thispagestyle{empty}
 
-
-        % 图表目录标题
-        \CTEXoptions[listfigurename={图\quad 目\quad 录}]
-        \CTEXoptions[listtablename={表\quad 目\quad 录}]
 
         % 插图目录
         \clearpage
@@ -333,7 +307,7 @@
 % 二级标题字体为宋体，四号；
 % 三级标题字体为宋体，小四号。
 
-\RequirePackage[font=small]{caption}
+\captionsetup{font=small}
 
 \RequirePackage[titles]{tocloft}
 \renewcommand\cftchapdotsep{0.5}                %虚线间隔
@@ -349,6 +323,14 @@
 \renewcommand\cftchappagefont{\songti\mdseries}
 \renewcommand\cftsecpagefont{\songti}
 \renewcommand\cftsubsecpagefont{\songti}
+
+% 目录保留“第一章”的章号，图、表和交叉引用继续使用阿拉伯数字。
+\NewCommandCopy\LZU@chapterentry\l@chapter
+\renewcommand*{\l@chapter}[2]{%
+    \begingroup
+    \renewcommand*{\numberline}[1]{\LZU@chapterlabel{##1}\quad}%
+    \LZU@chapterentry{#1}{#2}%
+    \endgroup}
 
 % 目录"目 录"标题格式：黑体三号居中
 % 目录标题由章节标题格式统一控制。
@@ -371,6 +353,15 @@
 %=======english title
 \newtoks\entitle
 \newtoks\entitletra %标题多余一行时添加
+% 封面按组分行，英文摘要把各行连接成一个可自然换行的题名。
+\ExplSyntaxOn
+\cs_new_protected:Npn \LZU@englishabstracttitle #1
+  {
+    \tl_if_head_is_group:nTF {#1}
+      { \tl_map_inline:nn {#1} { \tl_if_blank:nF {##1} { ##1 \space } } \unskip }
+      {#1}
+  }
+\ExplSyntaxOff
 %%=======statement
 % 标题页
 % 需要添加循环函数，判定多于一行的情况
@@ -384,9 +375,9 @@
 \RequirePackage{makecell}
 % \RequirePackage{pgffor}
 \RequirePackage{forloop}
-\RequirePackage{xstring}
 \renewcommand\maketitle{%
     \cleardoublepage
+    \pagenumbering{alph}% 封面和声明页的链接目标与正文第 1、2 页区分
     \thispagestyle{empty}
     \begin{center}
         \includegraphics[width=6cm]{lzu2020.pdf}\\
@@ -401,7 +392,7 @@
         \newcounter{title_str_number}
         \vspace*{60pt}
 
-        \begin{tabular}{ll}
+        \begin{tabular}{@{}ll@{}}
             \songti\bfseries \zihao{3} 论文题目（中文）
             \forloop{title_str_number}{1}{\value{title_str_number}<6}{%
                 \StrFindGroup{\@title}{\value{title_str_number}}[\mygroup]%
@@ -434,7 +425,7 @@
         \end{tabular}
         \par
         \vspace{40pt}
-        {\ziju{0}\zihao{3} \heiti{兰州大学教务处}}
+        {\zihao{3} \heiti{兰州大学教务处}}
     \end{center}
     \clearpage
 }
@@ -532,7 +523,7 @@
             导师评语                                                                                                \\%
             \centerline{%
             \begin{minipage}[t][8cm][t]{0.95\textwidth}
-                    \setlength\parindent{\ccwd}
+                    \setlength\parindent{1em}
                     \zihao{-4}  \the \supervisorcomment
                 \end{minipage}}                                                         \\
             \zihao{4}\bfseries{建议成绩}\LZUunderline[80pt]{\the \recommendedgrade}
@@ -544,7 +535,7 @@
             \bfseries{答辩委员会意见}                                                                                  \\
             \centerline{%
                 \begin{minipage}[t][1.5cm][t]{0.95\textwidth}
-                    \setlength\parindent{\ccwd}
+                    \setlength\parindent{1em}
                     \zihao{-4} \the\committeecomment
                 \end{minipage}
             }
@@ -576,7 +567,7 @@
             导师评语                                                                                                \\%
             \centerline{%
             \begin{minipage}[t][8cm][t]{0.95\textwidth}
-                    \setlength\parindent{\ccwd}
+                    \setlength\parindent{1em}
                     \zihao{-4}  \the \supervisorcomment
                 \end{minipage}}                                                         \\
             \zihao{4}\bfseries{建议成绩}\LZUunderline[80pt]{\the \recommendedgrade}
@@ -588,7 +579,7 @@
             \bfseries{答辩委员会意见}                                                                                  \\
             \centerline{%
                 \begin{minipage}[t][3.5cm][t]{0.95\textwidth}
-                    \setlength\parindent{\ccwd}
+                    \setlength\parindent{1em}
                     \zihao{-4} \the\outstandingcommitteecomment
                 \end{minipage}
             }
@@ -652,7 +643,7 @@
         \linespread{1}
         \selectfont
         \centering
-        \zihao{2} \bfseries \noindent \expandafter\expandafter{\the\entitle\ \the\entitletra}%
+        \zihao{2} \bfseries \noindent \expandafter\LZU@englishabstracttitle\expandafter{\the\entitle}\space\the\entitletra%
     \end{minipage}
 \end{center}%
 \begin{center}%
@@ -736,7 +727,7 @@
 \RequirePackage[unicode,psdextra]{hyperref} % Required for hyperlinks
 \hypersetup{hidelinks,breaklinks=true,bookmarksopen=false}
 %自动写入pdf信息
-\AtBeginDocument{
+\AddToHook{cmd/maketitle/before}{
     \hypersetup{
         pdftitle = {\@title},
         pdfauthor = {\@author},
@@ -821,7 +812,7 @@
 \renewcommand{\theequation}{\thechapter.\@arabic \c@equation}
 
 % 图序与图名之间空1个汉字符
-\RequirePackage[labelsep=quad]{caption}
+\captionsetup{labelsep=quad}
 
 % 设置图的段前6磅，段后12磅
 \captionsetup[figure]{aboveskip=6pt, belowskip=12pt}
@@ -919,17 +910,17 @@
 %尾注
 %=======footnote
 \RequirePackage[perpage, bottom, flushmargin]{footmisc}
-\RequirePackage{unicode-math}
 
 \makeatletter
-% 核心样式控制
+% 西文字体缺少带圈数字。脚注标记随宋体排版。
+\LuaCJKDeclareCharClass{CJK}{2460 -> 2473}
 \renewcommand{\thefootnote}{\symbol{\numexpr"245F+\value{footnote}}}
-\renewcommand\@makefnmark{\textsuperscript{\@thefnmark}} % 正文编号上标
+\renewcommand\@makefnmark{\textsuperscript{\songti\@thefnmark}} % 正文编号上标
 \renewcommand\@makefntext[1]{%
   \noindent
   \footnotesize
   \hspace*{2em}% 缩进基准线
-  \normalfont\@thefnmark\hspace{0.5em}% 脚注内容常规显示
+  \normalfont{\songti\@thefnmark}\hspace{0.5em}% 脚注内容常规显示
   \hangindent=3em\hangafter=1 % 悬挂缩进控制
   #1%
 }

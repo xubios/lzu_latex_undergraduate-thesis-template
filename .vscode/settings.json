@@ -1,37 +1,60 @@
 {
-  "latex-workshop.latex.recipe.default": "latexmk (xelatex)",
+  "latex-workshop.latex.recipe.default": "texlive-pkgassist (lualatex)",
   "latex-workshop.latex.recipes": [
     {
-      "name": "latexmk (xelatex)",
+      "name": "texlive-pkgassist (lualatex)",
       "tools": [
-        "latexmk-xelatex"
+        "tlpa"
       ]
     },
     {
-      "name": "xelatex -> bibtex -> xelatex*2",
+      "name": "latexmk (lualatex)",
       "tools": [
-        "xelatex",
+        "latexmk-lualatex"
+      ]
+    },
+    {
+      "name": "lualatex -> bibtex -> lualatex*2",
+      "tools": [
+        "lualatex",
         "bibtex",
-        "xelatex",
-        "xelatex"
+        "lualatex",
+        "lualatex"
       ]
     }
   ],
   "latex-workshop.latex.tools": [
     {
-      "name": "latexmk-xelatex",
+      "name": "tlpa",
+      "command": "tlpa",
+      "args": [
+        "--engine",
+        "lualatex",
+        "--preflight",
+        "--latexmk",
+        "--font",
+        "texgyretermes-regular=tex-gyre",
+        "--font",
+        "texgyretermes-math=tex-gyre-math",
+        "--font",
+        "LXGWNeoZhiSong=lxgw-fonts",
+        "%DOC_EXT%"
+      ]
+    },
+    {
+      "name": "latexmk-lualatex",
       "command": "latexmk",
       "args": [
         "-synctex=1",
         "-interaction=nonstopmode",
         "-file-line-error",
-        "-xelatex",
+        "-lualatex",
         "%DOC%"
       ]
     },
     {
-      "name": "xelatex",
-      "command": "xelatex",
+      "name": "lualatex",
+      "command": "lualatex",
       "args": [
         "-synctex=1",
         "-interaction=nonstopmode",

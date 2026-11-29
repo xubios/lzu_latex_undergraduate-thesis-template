@@ -6,6 +6,16 @@
 
 重要提醒：正式入口 `template.tex` 因字体版权原因不包含宋体、黑体、仿宋和 Arial Bold 字体文件，正式写作或提交前需要先准备合法字体，并放入 `fonts/` 目录。Overleaf 新手如果只是想先跑通模板，可以先使用 `template-overleaf.tex`，不需要上传字体。
 
+## 本地自动安装宏包
+
+从 [texlive-pkgassist](https://github.com/LUX-ETVERITAS/texlive-pkgassist) 下载工具，将包含 `tlpa`、`tlpa.cmd` 和 `texlive-pkgassist.lua` 的目录加入 PATH。使用同一套 TeX Live 2026 的 `texlua`、`tlmgr` 和 `lualatex`，在模板目录运行：
+
+```sh
+tlpa --engine lualatex --preflight --latexmk --font texgyretermes-regular=tex-gyre --font texgyretermes-math=tex-gyre-math --font LXGWNeoZhiSong=lxgw-fonts template-overleaf.tex
+```
+
+生成的文件是 `template-overleaf.pdf`。使用正式字体时，将末尾的文件名改为 `template.tex`。首次构建需要联网访问与 TeX Live 年份相同的软件仓库。Overleaf 则需要选择已包含 LuaCJK 和霞鹜字体的镜像。
+
 ## 最快开始
 
 如果使用 Overleaf 且只是想先预览：
@@ -13,7 +23,7 @@
 1. 在 GitHub 仓库页面点击 `Code`，选择 `Download ZIP`。
 2. 打开 Overleaf，选择 `New Project` -> `Upload Project`，上传刚下载的 zip 压缩包。
 3. 如果你的 Overleaf 账号支持 GitHub 导入或同步，也可以使用 GitHub 导入；免费用户通常直接上传 zip 最稳。
-4. 将 Compiler 设置为 `XeLaTeX`。
+4. 将 Compiler 设置为 `LuaLaTeX`。
 5. 将 Main document 设置为 `template-overleaf.tex`。
 6. 点击 Recompile。
 7. 能正常预览后，再根据需要切换到正式入口 `template.tex`。
@@ -31,20 +41,20 @@
 5. 填写中英文摘要。
 6. 从 `\mainmatter` 后开始替换示例正文。
 7. 在 `bib/template.bib` 中维护参考文献。
-8. 使用 XeLaTeX 编译。
+8. 使用 LuaLaTeX 编译。
 9. 如果使用参考文献，按下面顺序完整编译：
 
 ```bash
-xelatex template.tex
+lualatex template.tex
 bibtex template
-xelatex template.tex
-xelatex template.tex
+lualatex template.tex
+lualatex template.tex
 ```
 
 也可以使用：
 
 ```bash
-latexmk -xelatex template.tex
+latexmk -lualatex template.tex
 ```
 
 ## 字体准备
@@ -65,7 +75,7 @@ Windows 用户通常可以在 `C:\Windows\Fonts` 中找到对应字体。复制�
 macOS 和 Linux 通常不会默认提供这些 Windows 字体文件。非 Windows 用户有两种处理方式：
 
 1. 从自己合法授权的 Windows、Office 或学校提供的授权环境中取得对应字体文件，复制到本项目的 `fonts/` 目录，并重命名为上表中的模板文件名。
-2. 改用本机已有字体或开源字体：在 `LZUThesis_xb.cls` 开头修改 `\setCJKmainfont`、`\setCJKsansfont`、`\setCJKfamilyfont` 和相关 `\CJKfontspec` 配置。这样可以编译，但排版细节可能与学校规范中的宋体、黑体、仿宋略有差异。
+2. 改用本机已有字体或开源字体：在 `LZUThesis_xb.cls` 开头修改 `\setCJKmainfont`、`\setCJKsansfont`、`\setCJKfamilyfont` 等字体配置。这样可以编译，但排版细节可能与学校规范中的宋体、黑体、仿宋略有差异。
 
 macOS 可以先用下面命令查看本机字体：
 
@@ -97,11 +107,11 @@ fc-match "SimSun"
    - `bib/`
    - `figures/`
 6. 打开 Overleaf 左上角菜单。
-7. 将 Compiler 设置为 `XeLaTeX`。
+7. 将 Compiler 设置为 `LuaLaTeX`。
 8. 将 Main document 设置为 `template-overleaf.tex`。
 9. 点击 Recompile。
 
-`template-overleaf.tex` 使用 TeX Live/Overleaf 通常自带的 Fandol 字体，不需要上传 `SimSun.ttc`、`SimHei.ttf`、`SimFang.ttf` 和 `Arialbd.ttf`，适合第一次使用时先确认模板能编译。
+`template-overleaf.tex` 使用 TeX Live 的霞鹜字体，不需要上传 `SimSun.ttc`、`SimHei.ttf`、`SimFang.ttf` 和 `Arialbd.ttf`，适合第一次使用时先确认模板能编译。
 
 在 Overleaf 上写作时，请打开 `template.tex` 修改题目、作者、学院、专业、正文、参考文献等论文内容；修改完成后，回到 `template-overleaf.tex` 编译。`template-overleaf.tex` 只是免上传字体入口套壳，不建议直接在其中写正文。
 
@@ -113,12 +123,12 @@ fc-match "SimSun"
 2. 上传 `SimSun.ttc`、`SimHei.ttf`、`SimFang.ttf` 和 `Arialbd.ttf` 到 Overleaf 项目的 `fonts/` 目录。
 3. 确认文件名大小写完全一致。
 4. 将 Main document 改为 `template.tex`。
-5. 使用 XeLaTeX 重新编译。
+5. 使用 LuaLaTeX 重新编译。
 
 两种入口的区别：
 
 - `template.tex`：正式入口，默认加载 `fonts/` 中的宋体、黑体、仿宋和 Arial Bold，更接近学校写作规范。
-- `template-overleaf.tex`：体验入口，使用 Fandol 字体近似替代，不需要上传字体，适合先跑通和预览。
+- `template-overleaf.tex`：体验入口，使用霞鹜字体近似替代，不需要上传字体，适合先跑通和预览。
 
 如果使用本地环境，请按本教程配置好 TeX Live、VS Code/LaTeX Workshop 和 `fonts/` 目录后，直接编译 `template.tex`。
 
@@ -136,9 +146,9 @@ fc-match "SimSun"
 ### Overleaf 常见问题
 
 - 找不到字体：检查 `fonts/` 目录和文件名大小写。
-- 为什么有些学长模板不用上传字体也能编译：那些模板通常使用 CTeX/Overleaf 默认字体，例如 Fandol 字体。本模板为了更接近学校规范中的宋体、黑体、仿宋效果，默认加载 `fonts/` 目录中的指定字体文件，因此需要先自行准备合法字体。
+- 为什么有些学长模板不用上传字体也能编译：那些模板通常使用 TeX Live 提供的开源字体。本模板为了更接近学校规范中的宋体、黑体、仿宋效果，默认加载 `fonts/` 目录中的指定字体文件，因此需要先自行准备合法字体。
 - 不想上传字体但想先预览：将 Main document 设置为 `template-overleaf.tex`。
-- 中文乱码或方框：确认 Compiler 是 `XeLaTeX`。
+- 中文乱码或方框：确认 Compiler 是 `LuaLaTeX`。
 - 图片找不到：确认图片在 `figures/` 目录，并且正文中路径大小写一致。
 - 本地能编译，Overleaf 不能编译：优先检查字体文件名大小写和是否上传完整。
 
@@ -146,10 +156,10 @@ fc-match "SimSun"
 
 ### 安装 TeX Live
 
-推荐安装 TeX Live 2024 或更新版本。安装完成后，重新打开 PowerShell，运行：
+推荐安装 TeX Live 2026 或更新版本。安装完成后，重新打开 PowerShell，运行：
 
 ```powershell
-xelatex --version
+lualatex --version
 bibtex --version
 latexmk --version
 ```
@@ -173,20 +183,21 @@ latexmk --version
 └── settings.json
 ```
 
-其中 `settings.json` 提供两套编译配方：
+其中 `settings.json` 提供三套编译配方：
 
-- `latexmk (xelatex)`：推荐默认使用。
-- `xelatex -> bibtex -> xelatex*2`：需要手动完整刷新参考文献时使用。
+- `texlive-pkgassist (lualatex)`：默认配方，自动安装缺少的宏包。
+- `latexmk (lualatex)`：已安装全部依赖时可直接使用。
+- `lualatex -> bibtex -> lualatex*2`：需要手动完整刷新参考文献时使用。
 
 ### VS Code 编译步骤
 
 1. 打开 `template.tex`。
 2. 点击左侧 TeX 图标，打开 LaTeX Workshop 面板。
 3. 选择 Build LaTeX project。
-4. 默认会使用 `latexmk (xelatex)`。
+4. 默认会使用 `texlive-pkgassist (lualatex)`。
 5. 编译成功后，PDF 会在 VS Code 标签页中打开。
 
-如果参考文献仍显示问号，可以切换到 `xelatex -> bibtex -> xelatex*2` 配方再编译一次。
+如果参考文献仍显示问号，可以切换到 `lualatex -> bibtex -> lualatex*2` 配方再编译一次。
 
 ### VS Code 卡在 building 时怎么处理
 
@@ -199,14 +210,14 @@ latexmk --version
 5. 运行 `LaTeX Workshop: Clean up auxiliary files`，清理辅助文件。
 6. 回到 `template.tex`，保存文件。
 7. 在 LaTeX Workshop 面板中重新选择编译配方：
-   - 常规情况选 `latexmk (xelatex)`。
-   - 参考文献或交叉引用异常时选 `xelatex -> bibtex -> xelatex*2`。
+   - 常规情况选 `texlive-pkgassist (lualatex)`。
+   - 参考文献或交叉引用异常时选 `lualatex -> bibtex -> lualatex*2`。
 
 清理辅助文件通常只会删除 `.aux`、`.log`、`.toc`、`.bbl`、`.blg`、`.out`、`.synctex.gz` 等编译产物，不会删除 `template.tex`、`LZUThesis_xb.cls`、`bib/template.bib`、图片或字体说明文件。
 
 ### VS Code 常见问题
 
-- 找不到 `xelatex`：检查 TeX Live 是否安装，并重启 VS Code。
+- 找不到 `lualatex`：检查 TeX Live 是否安装，并重启 VS Code。
 - 找不到 `latexmk`：TeX Live 安装不完整，或 `PATH` 没更新。
 - 只打开单个 `.tex` 文件导致配置不生效：关闭窗口，重新打开整个项目文件夹。
 - PDF 没更新：先保存 `template.tex`，再重新编译。
@@ -219,16 +230,16 @@ latexmk --version
 
 ```powershell
 cd "你的项目路径"
-xelatex template.tex
+lualatex template.tex
 bibtex template
-xelatex template.tex
-xelatex template.tex
+lualatex template.tex
+lualatex template.tex
 ```
 
 或使用：
 
 ```powershell
-latexmk -xelatex template.tex
+latexmk -lualatex template.tex
 ```
 
 清理中间文件可以使用：
@@ -257,10 +268,10 @@ latexmk -c
 | 现象 | 常见原因 | 处理方式 |
 | --- | --- | --- |
 | `font not found` | 字体缺失或文件名不一致 | 检查 `fonts/` 目录和大小写 |
-| 中文显示为空白或方框 | 没用 XeLaTeX 或字体没加载 | 改用 XeLaTeX，检查字体 |
+| 中文显示为空白或方框 | 没用 LuaLaTeX 或字体没加载 | 改用 LuaLaTeX，检查字体 |
 | 文献引用是 `[?]` | 没跑 BibTeX 或引用键错误 | 完整编译，检查 `.bib` 条目键 |
 | 图片不显示 | 路径或文件名错误 | 图片放入 `figures/`，检查后缀和大小写 |
-| 目录页码不对 | 编译次数不够 | 至少重新运行两次 XeLaTeX |
+| 目录页码不对 | 编译次数不够 | 至少重新运行两次 LuaLaTeX |
 | VS Code 配置不生效 | 只打开了单个 `.tex` 文件 | 打开整个项目文件夹 |
 | VS Code 左下角一直显示正在 build | 上一次编译任务卡住或辅助文件状态异常 | 停止编译，清理辅助文件，再重新选择编译配方 |
 | Overleaf 报错但本地正常 | 字体未上传或大小写不一致 | 检查 Overleaf 项目中的 `fonts/` |
